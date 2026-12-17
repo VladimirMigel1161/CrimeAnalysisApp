@@ -1,0 +1,88 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Переливающаяся волнистая шапка (анимация смещения градиента) -->
+    <Style Selector="Border.WaveHeader">
+        <Setter Property="CornerRadius" Value="0,0,16,16"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#1E3A8A" Offset="0.0"/>
+                <GradientStop Color="#3B82F6" Offset="0.5"/>
+                <GradientStop Color="#06B6D4" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Setter>
+        <Style.Animations>
+            <Animation Duration="0:0:4" IterationCount="Infinite" PlaybackDirection="Alternate">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="0.92"/>
+                </KeyFrame>
+                <KeyFrame Cue="50%">
+                    <Setter Property="Opacity" Value="1.0"/>
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="0.88"/>
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- Основные кнопки (с градиентом и скруглением) -->
+    <Style Selector="Button.PrimaryBtn">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                <GradientStop Color="#2563EB" Offset="0.0"/>
+                <GradientStop Color="#0891B2" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <!-- Эффект при наведении на кнопку -->
+    <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                <GradientStop Color="#1D4ED8" Offset="0.0"/>
+                <GradientStop Color="#06B6D4" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.PrimaryBtn:pointerover">
+        <Setter Property="RenderTransform" Value="scale(1.03)"/>
+    </Style>
+
+    <!-- Кнопка очистки -->
+    <Style Selector="Button.SecondaryBtn">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Background" Value="#E2E8F0"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <!-- Поля ввода TextBox -->
+    <Style Selector="TextBox">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="BorderBrush" Value="#93C5FD"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Padding" Value="10,6"/>
+    </Style>
+
+    <!-- Карточки блоков -->
+    <Style Selector="Border.CardBlock">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="BorderBrush" Value="#BAE6FD"/>
+        <Setter Property="Background" Value="#FFFFFF"/>
+    </Style>
+</Styles>

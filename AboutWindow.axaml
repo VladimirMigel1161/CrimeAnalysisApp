@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CrimeAnalysisApp.AboutWindow"
+        Title="О программе"
+        Width="380" Height="230"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Анализ преступности в области" FontWeight="Bold" FontSize="16"/>
+        <TextBlock Text="Версия 1.0 (Учебная практика УП.01.01)" Foreground="#475569"/>
+        <TextBlock Text="Модуль: ПМ.01 Разработка модулей программного обеспечения для компьютерных систем" TextWrapping="Wrap"/>
+        <TextBlock Text="Вариант 13. Разработал: обучающийся гр. С7124 Б" TextWrapping="Wrap"/>
+        <Button Content="Закрыть" Click="Close_Click" HorizontalAlignment="Right" Width="100" HorizontalContentAlignment="Center" Margin="0,10,0,0"/>
+    </StackPanel>
+</Window>

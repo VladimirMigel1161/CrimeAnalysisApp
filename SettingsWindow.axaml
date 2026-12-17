@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CrimeAnalysisApp.SettingsWindow"
+        Title="Параметры окна"
+        Width="380" Height="310"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Настройка параметров главного окна" FontWeight="Bold" FontSize="15"/>
+
+        <Border BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="10">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Ширина окна:" FontWeight="SemiBold"/>
+                <RadioButton x:Name="WidthSmallRadio" GroupName="WindowWidth" Content="Компактная (600 пикс.)"/>
+                <RadioButton x:Name="WidthMediumRadio" GroupName="WindowWidth" Content="Стандартная (680 пикс.)" IsChecked="True"/>
+                <RadioButton x:Name="WidthLargeRadio" GroupName="WindowWidth" Content="Широкая (820 пикс.)"/>
+            </StackPanel>
+        </Border>
+
+        <Border BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="10">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Цвет фона окна:" FontWeight="SemiBold"/>
+                <RadioButton x:Name="BgLightGrayRadio" GroupName="WindowBg" Content="Светло-серый (по умолчанию)" IsChecked="True"/>
+                <RadioButton x:Name="BgLightBlueRadio" GroupName="WindowBg" Content="Светло-голубой"/>
+                <RadioButton x:Name="BgLightYellowRadio" GroupName="WindowBg" Content="Светло-жёлтый"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,6,0,0">
+            <Button x:Name="ApplyButton" Content="Применить" Click="Apply_Click" Width="100" HorizontalContentAlignment="Center"/>
+            <Button x:Name="CancelButton" Content="Отмена" Click="Cancel_Click" Width="100" HorizontalContentAlignment="Center"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CrimeAnalysisApp.MainWindow"
+        Title="Анализ преступности в области"
+        Width="680" Height="470"
+        MinWidth="550" MinHeight="420"
+        Background="#F4F6F9"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Главное меню -->
+        <Menu DockPanel.Dock="Top" Background="#E2E8F0">
+            <MenuItem Header="Файл">
+                <MenuItem x:Name="MenuCalculate" Header="Рассчитать" Click="Calculate_Click"/>
+                <MenuItem x:Name="MenuClear" Header="Очистить поля" Click="Clear_Click"/>
+                <Separator/>
+                <MenuItem x:Name="MenuExit" Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Вид">
+                <MenuItem x:Name="MenuToggleToolbar" Header="Скрыть панель инструментов" Click="ToggleToolbar_Click"/>
+            </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem x:Name="MenuSettings" Header="Параметры окна..." Click="MenuSettings_Click"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem x:Name="MenuAbout" Header="О программе" Click="MenuAbout_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Панель инструментов -->
+        <Border x:Name="MainToolBar" DockPanel.Dock="Top" Background="#EDF2F7" BorderBrush="#CBD5E1" BorderThickness="0,0,0,1" Padding="8,4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ToolbarCalcBtn" Content="Рассчитать" Click="Calculate_Click" Padding="10,4"/>
+                <Button x:Name="ToolbarClearBtn" Content="Очистить" Click="Clear_Click" Padding="10,4"/>
+                <Button x:Name="ToolbarSettingsBtn" Content="Настройки" Click="MenuSettings_Click" Padding="10,4"/>
+                <Button x:Name="ToolbarAboutBtn" Content="Справка" Click="MenuAbout_Click" Padding="10,4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основная рабочая область -->
+        <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnDefinitions="260,*">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Название области:" VerticalAlignment="Center" Margin="0,6"/>
+            <TextBox x:Name="RegionTextBox" Grid.Row="0" Grid.Column="1" Watermark="Например: Ленинградская область" Margin="0,6"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Население (тыс. чел.):" VerticalAlignment="Center" Margin="0,6"/>
+            <TextBox x:Name="PopulationTextBox" Grid.Row="1" Grid.Column="1" Watermark="Например: 2027,1" Margin="0,6"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Число преступлений:" VerticalAlignment="Center" Margin="0,6"/>
+            <TextBox x:Name="CrimesTextBox" Grid.Row="2" Grid.Column="1" Watermark="Например: 24500" Margin="0,6"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Контрольный порог (на 1000 чел.):" VerticalAlignment="Center" Margin="0,6"/>
+            <TextBox x:Name="ThresholdTextBox" Grid.Row="3" Grid.Column="1" Text="15,0" Watermark="Например: 15,0" Margin="0,6"/>
+
+            <!-- Выбор операции -->
+            <Border Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Выберите показатель для расчёта:" FontWeight="Bold"/>
+                    <RadioButton x:Name="RadioPer1000" GroupName="CalcMode" Content="Уровень преступности на 1000 жителей" IsChecked="True"/>
+                    <RadioButton x:Name="RadioPercent" GroupName="CalcMode" Content="Уровень преступности в процентах (%)"/>
+                    <RadioButton x:Name="RadioCompare" GroupName="CalcMode" Content="Сравнение с контрольным порогом"/>
+                    <CheckBox x:Name="CheckRecommendation" Content="Вывести рекомендацию по порогу" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Кнопки управления -->
+            <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,6">
+                <Button x:Name="CalculateButton" Content="Выполнить расчёт" Click="Calculate_Click" Width="170" HorizontalContentAlignment="Center" Padding="8"/>
+                <Button x:Name="ClearButton" Content="Очистить" Click="Clear_Click" Width="120" HorizontalContentAlignment="Center" Padding="8"/>
+            </StackPanel>
+
+            <!-- Область результата -->
+            <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Background="White" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10,0,0">
+                <TextBlock x:Name="ResultTextBlock" Text="Результат: введите данные и нажмите «Выполнить расчёт»." TextWrapping="Wrap" FontSize="14"/>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
