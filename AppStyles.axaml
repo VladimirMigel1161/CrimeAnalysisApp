@@ -1,88 +1,88 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Ïåðåëèâàþùàÿñÿ âîëíèñòàÿ øàïêà (àíèìàöèÿ ñìåùåíèÿ ãðàäèåíòà) -->
-    <Style Selector="Border.WaveHeader">
-        <Setter Property="CornerRadius" Value="0,0,16,16"/>
-        <Setter Property="Padding" Value="14,10"/>
-        <Setter Property="Background">
-            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                <GradientStop Color="#1E3A8A" Offset="0.0"/>
-                <GradientStop Color="#3B82F6" Offset="0.5"/>
-                <GradientStop Color="#06B6D4" Offset="1.0"/>
-            </LinearGradientBrush>
-        </Setter>
-        <Style.Animations>
-            <Animation Duration="0:0:4" IterationCount="Infinite" PlaybackDirection="Alternate">
-                <KeyFrame Cue="0%">
-                    <Setter Property="Opacity" Value="0.92"/>
-                </KeyFrame>
-                <KeyFrame Cue="50%">
-                    <Setter Property="Opacity" Value="1.0"/>
-                </KeyFrame>
-                <KeyFrame Cue="100%">
-                    <Setter Property="Opacity" Value="0.88"/>
-                </KeyFrame>
-            </Animation>
-        </Style.Animations>
-    </Style>
+	<!-- ÐŸÐµÑ€ÐµÐ»Ð¸Ð²Ð°ÑŽÑ‰Ð°ÑÑÑ Ð²Ð¾Ð»Ð½Ð¸ÑÑ‚Ð°Ñ ÑˆÐ°Ð¿ÐºÐ° (Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ñ ÑÐ¼ÐµÑ‰ÐµÐ½Ð¸Ñ Ð³Ñ€Ð°Ð´Ð¸ÐµÐ½Ñ‚Ð°) -->
+	<Style Selector="Border.WaveHeader">
+		<Setter Property="CornerRadius" Value="0,0,16,16"/>
+		<Setter Property="Padding" Value="14,10"/>
+		<Setter Property="Background">
+			<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+				<GradientStop Color="#1E3A8A" Offset="0.0"/>
+				<GradientStop Color="#3B82F6" Offset="0.5"/>
+				<GradientStop Color="#06B6D4" Offset="1.0"/>
+			</LinearGradientBrush>
+		</Setter>
+		<Style.Animations>
+			<Animation Duration="0:0:4" IterationCount="Infinite" PlaybackDirection="Alternate">
+				<KeyFrame Cue="0%">
+					<Setter Property="Opacity" Value="0.92"/>
+				</KeyFrame>
+				<KeyFrame Cue="50%">
+					<Setter Property="Opacity" Value="1.0"/>
+				</KeyFrame>
+				<KeyFrame Cue="100%">
+					<Setter Property="Opacity" Value="0.88"/>
+				</KeyFrame>
+			</Animation>
+		</Style.Animations>
+	</Style>
 
-    <!-- Îñíîâíûå êíîïêè (ñ ãðàäèåíòîì è ñêðóãëåíèåì) -->
-    <Style Selector="Button.PrimaryBtn">
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Background">
-            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
-                <GradientStop Color="#2563EB" Offset="0.0"/>
-                <GradientStop Color="#0891B2" Offset="1.0"/>
-            </LinearGradientBrush>
-        </Setter>
-        <Setter Property="Transitions">
-            <Transitions>
-                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
-            </Transitions>
-        </Setter>
-    </Style>
+	<!-- ÐžÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ ÐºÐ½Ð¾Ð¿ÐºÐ¸ (Ñ Ð³Ñ€Ð°Ð´Ð¸ÐµÐ½Ñ‚Ð¾Ð¼ Ð¸ ÑÐºÑ€ÑƒÐ³Ð»ÐµÐ½Ð¸ÐµÐ¼) -->
+	<Style Selector="Button.PrimaryBtn">
+		<Setter Property="CornerRadius" Value="10"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="Cursor" Value="Hand"/>
+		<Setter Property="Background">
+			<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+				<GradientStop Color="#2563EB" Offset="0.0"/>
+				<GradientStop Color="#0891B2" Offset="1.0"/>
+			</LinearGradientBrush>
+		</Setter>
+		<Setter Property="Transitions">
+			<Transitions>
+				<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
+			</Transitions>
+		</Setter>
+	</Style>
 
-    <!-- Ýôôåêò ïðè íàâåäåíèè íà êíîïêó -->
-    <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
-        <Setter Property="Background">
-            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
-                <GradientStop Color="#1D4ED8" Offset="0.0"/>
-                <GradientStop Color="#06B6D4" Offset="1.0"/>
-            </LinearGradientBrush>
-        </Setter>
-        <Setter Property="Foreground" Value="White"/>
-    </Style>
+	<!-- Ð­Ñ„Ñ„ÐµÐºÑ‚ Ð¿Ñ€Ð¸ Ð½Ð°Ð²ÐµÐ´ÐµÐ½Ð¸Ð¸ Ð½Ð° ÐºÐ½Ð¾Ð¿ÐºÑƒ -->
+	<Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+		<Setter Property="Background">
+			<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+				<GradientStop Color="#1D4ED8" Offset="0.0"/>
+				<GradientStop Color="#06B6D4" Offset="1.0"/>
+			</LinearGradientBrush>
+		</Setter>
+		<Setter Property="Foreground" Value="White"/>
+	</Style>
 
-    <Style Selector="Button.PrimaryBtn:pointerover">
-        <Setter Property="RenderTransform" Value="scale(1.03)"/>
-    </Style>
+	<Style Selector="Button.PrimaryBtn:pointerover">
+		<Setter Property="RenderTransform" Value="scale(1.03)"/>
+	</Style>
 
-    <!-- Êíîïêà î÷èñòêè -->
-    <Style Selector="Button.SecondaryBtn">
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="Background" Value="#E2E8F0"/>
-        <Setter Property="Foreground" Value="#1E293B"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Cursor" Value="Hand"/>
-    </Style>
+	<!-- ÐšÐ½Ð¾Ð¿ÐºÐ° Ð¾Ñ‡Ð¸ÑÑ‚ÐºÐ¸ -->
+	<Style Selector="Button.SecondaryBtn">
+		<Setter Property="CornerRadius" Value="10"/>
+		<Setter Property="Background" Value="#E2E8F0"/>
+		<Setter Property="Foreground" Value="#1E293B"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="Cursor" Value="Hand"/>
+	</Style>
 
-    <!-- Ïîëÿ ââîäà TextBox -->
-    <Style Selector="TextBox">
-        <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="BorderBrush" Value="#93C5FD"/>
-        <Setter Property="BorderThickness" Value="1.5"/>
-        <Setter Property="Padding" Value="10,6"/>
-    </Style>
+	<!-- ÐŸÐ¾Ð»Ñ Ð²Ð²Ð¾Ð´Ð° TextBox -->
+	<Style Selector="TextBox">
+		<Setter Property="CornerRadius" Value="8"/>
+		<Setter Property="BorderBrush" Value="#93C5FD"/>
+		<Setter Property="BorderThickness" Value="1.5"/>
+		<Setter Property="Padding" Value="10,6"/>
+	</Style>
 
-    <!-- Êàðòî÷êè áëîêîâ -->
-    <Style Selector="Border.CardBlock">
-        <Setter Property="CornerRadius" Value="12"/>
-        <Setter Property="BorderThickness" Value="1.5"/>
-        <Setter Property="BorderBrush" Value="#BAE6FD"/>
-        <Setter Property="Background" Value="#FFFFFF"/>
-    </Style>
+	<!-- ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ Ð±Ð»Ð¾ÐºÐ¾Ð² -->
+	<Style Selector="Border.CardBlock">
+		<Setter Property="CornerRadius" Value="12"/>
+		<Setter Property="BorderThickness" Value="1.5"/>
+		<Setter Property="BorderBrush" Value="#BAE6FD"/>
+		<Setter Property="Background" Value="#FFFFFF"/>
+	</Style>
 </Styles>

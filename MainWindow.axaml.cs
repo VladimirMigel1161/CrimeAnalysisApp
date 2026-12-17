@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -9,146 +8,80 @@ namespace CrimeAnalysisApp;
 
 public partial class MainWindow : Window
 {
-    private const string SettingsFile = "settings.txt";
-    private string _currentBgHex = "#F4F6F9";
-
     public MainWindow()
     {
         InitializeComponent();
-        LoadSettings();
-    }
-
-    private void LoadSettings()
-    {
-        if (!File.Exists(SettingsFile))
-            return;
-
-        try
-        {
-            string[] lines = File.ReadAllLines(SettingsFile);
-            if (lines.Length >= 2 && double.TryParse(lines[0], out double savedWidth) && savedWidth >= 550 && savedWidth <= 1400)
-            {
-                this.Width = savedWidth;
-                _currentBgHex = lines[1].Trim();
-                this.Background = new SolidColorBrush(Color.Parse(_currentBgHex));
-            }
-        }
-        catch
-        {
-            // При повреждении файла оставляем значения по умолчанию
-        }
-    }
-
-    private void SaveSettings(double width, string bgHex)
-    {
-        try
-        {
-            using var writer = new StreamWriter(SettingsFile, append: false);
-            writer.WriteLine(width.ToString(CultureInfo.InvariantCulture));
-            writer.WriteLine(bgHex);
-        }
-        catch
-        {
-            // Игнорируем ошибки записи при отсутствии прав
-        }
     }
 
     private void Calculate_Click(object? sender, RoutedEventArgs e)
     {
-        ResultTextBlock.Foreground = Brushes.Black;
-
-        string? region = RegionTextBox.Text;
+        string region = RegionTextBox.Text?.Trim() ?? "";
         if (string.IsNullOrWhiteSpace(region))
         {
-            ShowError("Ошибка: введите название области.");
+            ResultTextBlock.Text = "Ошибка: укажите название области.";
             return;
         }
 
-        if (!TryParseDoubleFlexible(PopulationTextBox.Text, out double popThousands) || popThousands <= 0)
+        if (!TryParseDouble(PopulationTextBox.Text, out double population) || population <= 0)
         {
-            ShowError("Ошибка: введите корректную численность населения (> 0 тыс. чел.).");
+            ResultTextBlock.Text = "Ошибка: введите корректное положительное значение населения (тыс. чел.).";
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(CrimesTextBox.Text) || !int.TryParse(CrimesTextBox.Text.Trim(), out int crimes) || crimes < 0)
+        if (!TryParseDouble(CrimesTextBox.Text, out double crimes) || crimes < 0)
         {
-            ShowError("Ошибка: число преступлений должно быть целым неотрицательным числом (>= 0).");
+            ResultTextBlock.Text = "Ошибка: введите корректное число преступлений (не меньше 0).";
             return;
         }
 
-        double totalPeople = popThousands * 1000.0;
-        double ratePer1000 = (crimes / totalPeople) * 1000.0;
-        double ratePercent = (crimes / totalPeople) * 100.0;
+        if (!TryParseDouble(ThresholdTextBox.Text, out double threshold) || threshold <= 0)
+        {
+            ResultTextBlock.Text = "Ошибка: введите положительный контрольный порог (на 1000 чел.).";
+            return;
+        }
 
-        string output = $"Область: {region.Trim()}\n";
+        // Расчёт коэффициента на 1000 жителей (население введено в тыс. чел.)
+        double per1000 = crimes / population;
+        double percent = (crimes / (population * 1000.0)) * 100.0;
 
+        string mainResult;
         if (RadioPer1000.IsChecked == true)
         {
-            output += $"Уровень преступности на 1000 жителей: {ratePer1000:F2} случаев.";
+            mainResult = $"Область: {region}.\nУровень преступности: {per1000:F2} преступлений на 1000 жителей.";
         }
         else if (RadioPercent.IsChecked == true)
         {
-            output += $"Уровень преступности в процентах: {ratePercent:F4} %.";
+            mainResult = $"Область: {region}.\nУровень преступности: {percent:F3}% от общей численности населения.";
         }
-        else if (RadioCompare.IsChecked == true)
+        else
         {
-            if (!TryParseDoubleFlexible(ThresholdTextBox.Text, out double threshold) || threshold < 0)
-            {
-                ShowError("Ошибка: введите корректный контрольный порог (>= 0).");
-                return;
-            }
-
-            double diff = ratePer1000 - threshold;
+            double diff = per1000 - threshold;
             string status = diff > 0
-                ? $"ПРЕВЫШАЕТ порог ({threshold:F2}) на {diff:F2} на 1000 жит."
-                : $"НЕ ПРЕВЫШАЕТ порог ({threshold:F2}), запас {-diff:F2} на 1000 жит.";
-
-            output += $"Показатель: {ratePer1000:F2} на 1000 жит. Результат: {status}";
+                ? $"превышает контрольный порог ({threshold:F2}) на {diff:F2} на 1000 чел."
+                : $"ниже контрольного порога ({threshold:F2}) на {Math.Abs(diff):F2} на 1000 чел.";
+            mainResult = $"Область: {region}.\nФактический показатель ({per1000:F2}) {status}";
         }
 
         if (CheckRecommendation.IsChecked == true)
         {
-            if (!TryParseDoubleFlexible(ThresholdTextBox.Text, out double threshold) || threshold < 0)
-            {
-                ShowError("Ошибка: для вывода рекомендации укажите корректный контрольный порог (>= 0).");
-                return;
-            }
-
-            if (ratePer1000 > threshold)
-                output += "\nРекомендация: требуется усиление профилактических мер и патрулирования в регионе.";
-            else
-                output += "\nРекомендация: обстановка стабильная, рекомендуется сохранять текущий уровень профилактики.";
+            string rec = per1000 > threshold
+                ? "\nРекомендация: уровень выше контрольного — требуется усиление профилактических мер и патрулирования."
+                : "\nРекомендация: обстановка в пределах нормы — продолжать плановый мониторинг.";
+            mainResult += rec;
         }
 
-        ResultTextBlock.Text = output;
-    }
-
-    private void ShowError(string message)
-    {
-        ResultTextBlock.Foreground = Brushes.DarkRed;
-        ResultTextBlock.Text = message;
-    }
-
-    private static bool TryParseDoubleFlexible(string? text, out double result)
-    {
-        result = 0;
-        if (string.IsNullOrWhiteSpace(text))
-            return false;
-
-        string normalized = text.Trim().Replace(',', '.');
-        return double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out result) && double.IsFinite(result);
+        ResultTextBlock.Text = mainResult;
     }
 
     private void Clear_Click(object? sender, RoutedEventArgs e)
     {
-        RegionTextBox.Text = string.Empty;
-        PopulationTextBox.Text = string.Empty;
-        CrimesTextBox.Text = string.Empty;
+        RegionTextBox.Text = "";
+        PopulationTextBox.Text = "";
+        CrimesTextBox.Text = "";
         ThresholdTextBox.Text = "15,0";
         RadioPer1000.IsChecked = true;
         CheckRecommendation.IsChecked = false;
-        ResultTextBlock.Foreground = Brushes.Black;
-        ResultTextBlock.Text = "Результат: поля очищены.";
+        ResultTextBlock.Text = "Результат: введите данные и нажмите «Выполнить расчёт».";
     }
 
     private void ToggleToolbar_Click(object? sender, RoutedEventArgs e)
@@ -161,26 +94,33 @@ public partial class MainWindow : Window
 
     private async void MenuSettings_Click(object? sender, RoutedEventArgs e)
     {
-        var settingsWin = new SettingsWindow((int)this.Width, _currentBgHex);
-        await settingsWin.ShowDialog(this);
+        string currentColor = this.Background?.ToString() ?? "#F0F9FF";
+        var settingsWindow = new SettingsWindow((int)this.Width, currentColor);
+        await settingsWindow.ShowDialog(this);
 
-        if (settingsWin.IsApplied)
+        if (settingsWindow.IsApplied)
         {
-            this.Width = settingsWin.SelectedWidth;
-            _currentBgHex = settingsWin.SelectedBgHex;
-            this.Background = new SolidColorBrush(Color.Parse(_currentBgHex));
-            SaveSettings(this.Width, _currentBgHex);
+            this.Width = settingsWindow.SelectedWidth;
+            this.Background = Brush.Parse(settingsWindow.SelectedBgHex);
         }
     }
 
     private async void MenuAbout_Click(object? sender, RoutedEventArgs e)
     {
-        var aboutWin = new AboutWindow();
-        await aboutWin.ShowDialog(this);
+        var aboutWindow = new AboutWindow();
+        await aboutWindow.ShowDialog(this);
     }
 
     private void Exit_Click(object? sender, RoutedEventArgs e)
     {
-        this.Close();
+        Close();
+    }
+
+    private static bool TryParseDouble(string? input, out double result)
+    {
+        result = 0;
+        if (string.IsNullOrWhiteSpace(input)) return false;
+        string normalized = input.Trim().Replace(',', '.');
+        return double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out result);
     }
 }
