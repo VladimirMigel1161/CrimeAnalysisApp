@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="CrimeAnalysisApp.SettingsWindow"
         Title="Параметры окна"
-        Width="380" Height="310"
+        Width="380" Height="450"
         CanResize="False"
         WindowStartupLocation="CenterOwner">
     <StackPanel Margin="20" Spacing="12">
