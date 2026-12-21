@@ -4,23 +4,39 @@
         x:Class="CrimeAnalysisApp.MainWindow"
         x:DataType="local:MainWindow"
         Title="Анализ уровня преступности в регионе"
-        Width="620" Height="590"
-        MinWidth="520" MinHeight="530"
+        Width="620" Height="450"
+        MinWidth="520" MinHeight="400"
         Background="#F0F9FF"
         WindowStartupLocation="CenterScreen">
 
 	<DockPanel>
-		<!-- Главное меню -->
 		<Menu DockPanel.Dock="Top" Background="#E0F2FE">
+			<MenuItem Header="Расчёт">
+				<MenuItem Header="Коэффициент преступности (на 1000 жителей)"
+                          ToggleType="Radio"
+                          GroupName="CalcMode"
+                          IsChecked="{Binding IsModePer1000, Mode=TwoWay}"/>
+				<MenuItem Header="Доля от общей численности населения (%)"
+                          ToggleType="Radio"
+                          GroupName="CalcMode"
+                          IsChecked="{Binding IsModePercent, Mode=TwoWay}"/>
+				<MenuItem Header="Сравнение с контрольным порогом"
+                          ToggleType="Radio"
+                          GroupName="CalcMode"
+                          IsChecked="{Binding IsModeThreshold, Mode=TwoWay}"/>
+				<Separator/>
+				<MenuItem Header="Добавить аналитическую рекомендацию по результатам"
+                          ToggleType="CheckBox"
+                          IsChecked="{Binding IsAddRecommendation, Mode=TwoWay}"/>
+			</MenuItem>
 			<MenuItem Header="Файл">
 				<MenuItem Header="Очистить" Click="Clear_Click"/>
-				<Separator/>
-				<MenuItem Header="Выход" Click="Exit_Click"/>
+				
+				
 			</MenuItem>
 			<MenuItem Header="Настройки" Click="MenuSettings_Click"/>
 		</Menu>
 
-		<!-- Основная рабочая область -->
 		<ScrollViewer Padding="16">
 			<StackPanel Spacing="12">
 				<TextBlock Text="Расчёт показателей преступности"
@@ -28,7 +44,6 @@
                            FontWeight="Bold"
                            Foreground="#0369A1"/>
 
-				<!-- Ввод исходных данных -->
 				<Grid ColumnDefinitions="230,*" RowDefinitions="Auto,Auto,Auto,Auto">
 					<TextBlock Grid.Row="0" Grid.Column="0" Text="Название области:" VerticalAlignment="Center" Margin="0,0,10,10"/>
 					<TextBox x:Name="RegionTextBox"
@@ -58,32 +73,6 @@
                              TextChanged="Input_Changed"/>
 				</Grid>
 
-				<!-- Режим расчёта -->
-				<Border Background="#FFFFFF" CornerRadius="6" Padding="12" BorderBrush="#BAE6FD" BorderThickness="1">
-					<StackPanel Spacing="6">
-						<TextBlock Text="Режим отображения результата:" FontWeight="SemiBold" Foreground="#0284C7"/>
-						<RadioButton x:Name="RadioPer1000"
-                                     Content="Коэффициент преступности (на 1000 жителей)"
-                                     GroupName="CalcMode"
-                                     IsChecked="True"
-                                     IsCheckedChanged="Input_Changed"/>
-						<RadioButton x:Name="RadioPercent"
-                                     Content="Доля от общей численности населения (%)"
-                                     GroupName="CalcMode"
-                                     IsCheckedChanged="Input_Changed"/>
-						<RadioButton x:Name="RadioThreshold"
-                                     Content="Сравнение с контрольным порогом"
-                                     GroupName="CalcMode"
-                                     IsCheckedChanged="Input_Changed"/>
-					</StackPanel>
-				</Border>
-
-				<!-- Дополнительные параметры -->
-				<CheckBox x:Name="CheckRecommendation"
-                          Content="Добавить аналитическую рекомендацию по результатам"
-                          IsCheckedChanged="Input_Changed"/>
-
-				<!-- Блок вывода результата -->
 				<Border Background="#FFFFFF"
                         CornerRadius="6"
                         Padding="14"
