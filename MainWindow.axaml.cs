@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -6,41 +7,104 @@ using Avalonia.Media;
 
 namespace CrimeAnalysisApp;
 
-public partial class MainWindow : Window
+public partial class MainWindow : Window, INotifyPropertyChanged
 {
+    private string _resultText = "Укажите название области.";
+    public string ResultText
+    {
+        get => _resultText;
+        set
+        {
+            if (_resultText != value)
+            {
+                _resultText = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ResultText)));
+            }
+        }
+    }
+
+    private bool _isResultReady;
+    public bool IsResultReady
+    {
+        get => _isResultReady;
+        set
+        {
+            if (_isResultReady != value)
+            {
+                _isResultReady = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsResultReady)));
+            }
+        }
+    }
+
+    public new event PropertyChangedEventHandler? PropertyChanged;
+
     public MainWindow()
     {
         InitializeComponent();
+        DataContext = this;
     }
 
-    private void Calculate_Click(object? sender, RoutedEventArgs e)
+    private void Input_Changed(object? sender, RoutedEventArgs e)
     {
+        Recalculate();
+    }
+
+    private void Recalculate()
+    {
+        if (RegionTextBox == null || PopulationTextBox == null || CrimesTextBox == null || ThresholdTextBox == null)
+            return;
+
         string region = RegionTextBox.Text?.Trim() ?? "";
         if (string.IsNullOrWhiteSpace(region))
         {
-            ResultTextBlock.Text = "Ошибка: укажите название области.";
+            IsResultReady = false;
+            ResultText = "Укажите название области.";
             return;
         }
 
-        if (!TryParseDouble(PopulationTextBox.Text, out double population) || population <= 0)
+        string popRaw = PopulationTextBox.Text?.Trim() ?? "";
+        if (string.IsNullOrWhiteSpace(popRaw))
         {
-            ResultTextBlock.Text = "Ошибка: введите корректное положительное значение населения (тыс. чел.).";
+            IsResultReady = false;
+            ResultText = "Укажите население (тыс. чел.).";
             return;
         }
-
-        if (!TryParseDouble(CrimesTextBox.Text, out double crimes) || crimes < 0)
+        if (!TryParseDouble(popRaw, out double population) || population <= 0)
         {
-            ResultTextBlock.Text = "Ошибка: введите корректное число преступлений (не меньше 0).";
+            IsResultReady = false;
+            ResultText = "Введите корректное положительное значение населения (тыс. чел.).";
             return;
         }
 
-        if (!TryParseDouble(ThresholdTextBox.Text, out double threshold) || threshold <= 0)
+        string crimesRaw = CrimesTextBox.Text?.Trim() ?? "";
+        if (string.IsNullOrWhiteSpace(crimesRaw))
         {
-            ResultTextBlock.Text = "Ошибка: введите положительный контрольный порог (на 1000 чел.).";
+            IsResultReady = false;
+            ResultText = "Укажите количество преступлений.";
+            return;
+        }
+        if (!TryParseDouble(crimesRaw, out double crimes) || crimes < 0)
+        {
+            IsResultReady = false;
+            ResultText = "Введите корректное число преступлений (не меньше 0).";
             return;
         }
 
-        // Расчёт коэффициента на 1000 жителей (население введено в тыс. чел.)
+        string thresholdRaw = ThresholdTextBox.Text?.Trim() ?? "";
+        if (string.IsNullOrWhiteSpace(thresholdRaw))
+        {
+            IsResultReady = false;
+            ResultText = "Укажите контрольный порог (на 1000 чел.).";
+            return;
+        }
+        if (!TryParseDouble(thresholdRaw, out double threshold) || threshold <= 0)
+        {
+            IsResultReady = false;
+            ResultText = "Введите положительный контрольный порог (на 1000 чел.).";
+            return;
+        }
+
         double per1000 = crimes / population;
         double percent = (crimes / (population * 1000.0)) * 100.0;
 
@@ -70,26 +134,20 @@ public partial class MainWindow : Window
             mainResult += rec;
         }
 
-        ResultTextBlock.Text = mainResult;
+        IsResultReady = true;
+        ResultText = mainResult;
     }
 
     private void Clear_Click(object? sender, RoutedEventArgs e)
     {
-        RegionTextBox.Text = "";
-        PopulationTextBox.Text = "";
-        CrimesTextBox.Text = "";
+        RegionTextBox.Text = string.Empty;
+        PopulationTextBox.Text = string.Empty;
+        CrimesTextBox.Text = string.Empty;
         ThresholdTextBox.Text = "15,0";
         RadioPer1000.IsChecked = true;
         CheckRecommendation.IsChecked = false;
-        ResultTextBlock.Text = "Результат: введите данные и нажмите «Выполнить расчёт».";
-    }
-
-    private void ToggleToolbar_Click(object? sender, RoutedEventArgs e)
-    {
-        MainToolBar.IsVisible = !MainToolBar.IsVisible;
-        MenuToggleToolbar.Header = MainToolBar.IsVisible
-            ? "Скрыть панель инструментов"
-            : "Показать панель инструментов";
+        IsResultReady = false;
+        ResultText = "Укажите название области.";
     }
 
     private async void MenuSettings_Click(object? sender, RoutedEventArgs e)
@@ -103,12 +161,6 @@ public partial class MainWindow : Window
             this.Width = settingsWindow.SelectedWidth;
             this.Background = Brush.Parse(settingsWindow.SelectedBgHex);
         }
-    }
-
-    private async void MenuAbout_Click(object? sender, RoutedEventArgs e)
-    {
-        var aboutWindow = new AboutWindow();
-        await aboutWindow.ShowDialog(this);
     }
 
     private void Exit_Click(object? sender, RoutedEventArgs e)
