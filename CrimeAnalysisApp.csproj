@@ -6,11 +6,14 @@
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+	  <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <AvaloniaXaml Remove="AppStyles.axaml" />
   </ItemGroup>
   <ItemGroup>
+	 <AvaloniaResource Include="AppStyles.axaml" />
+	 <AvaloniaResource Include="Assets\**" />
     <AvaloniaResource Include="AppStyles.axaml" />
   </ItemGroup>
 
